@@ -4,3 +4,6 @@
 # editor
 .vscode/
 *.swp
+
+# standalone spin-off site (its own git repo)
+/dino-poem-standalone/
