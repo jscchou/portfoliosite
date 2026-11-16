@@ -5,5 +5,9 @@
 .vscode/
 *.swp
 
-# standalone spin-off site (its own git repo)
-/dino-poem-standalone/
+# dependencies and build output (GitHub Actions builds the site itself)
+node_modules/
+dist/
+
+# full-size original photos (too large for the repo; web copies live in client/public/images)
+image-originals/
