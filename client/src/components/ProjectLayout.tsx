@@ -56,7 +56,7 @@ export default function ProjectLayout({ title, lede, hero, facts, factsLayout = 
     <div className="page">
       <SiteHeader size="large" current="work" />
       <main className="container project">
-        <div style={{ display: "flex", flexDirection: "column" }}>
+        <div className="project-top">
           <a className="back-link" href="#work">← Back to work</a>
           <div className="project-head">
             <h1>{title}</h1>
@@ -117,6 +117,8 @@ type FigureProps = {
   /* A video (path inside client/public). "loop" clips autoplay silently; otherwise the video gets play controls. */
   video?: string;
   loop?: boolean;
+  /* Controls videos start muted; set this to start one with sound on (e.g. a narrated video). */
+  withSound?: boolean;
   alt: string;
   caption?: ReactNode;
   /* Shape of the frame, e.g. "4 / 3". Leave out to use the image's own shape. */
@@ -125,16 +127,25 @@ type FigureProps = {
   small?: boolean;
   /* Extra styles for the image itself, e.g. { objectPosition: "45% center" }. */
   mediaStyle?: CSSProperties;
+  /* Hero only: the widest it may get (px), and how much screen height to leave for the header and title (px). */
+  heroMax?: number;
+  heroOffset?: number;
 };
 
-export function Figure({ src, video, loop, alt, caption, ratio, hero, small, mediaStyle }: FigureProps) {
+/* "936 / 526" → 1.78 */
+function ratioNumber(ratio?: string) {
+  const [w, h] = (ratio ?? "3 / 2").split("/").map(Number);
+  return w && h ? w / h : 1.5;
+}
+
+export function Figure({ src, video, loop, alt, caption, ratio, hero, small, mediaStyle, withSound, heroMax = 1224, heroOffset = 200 }: FigureProps) {
   const style: CSSProperties = { aspectRatio: ratio, height: ratio ? undefined : "auto", ...mediaStyle };
   let media: ReactNode;
   if (video) {
     media = loop ? (
       <video src={asset(video)} aria-label={alt} autoPlay muted loop playsInline preload="metadata" style={style} />
     ) : (
-      <video src={asset(video)} aria-label={alt} controls muted playsInline preload="metadata" style={{ ...style, objectFit: "contain" }} />
+      <video src={asset(video)} aria-label={alt} controls muted={!withSound} playsInline preload="metadata" style={{ ...style, objectFit: "contain" }} />
     );
   } else if (src) {
     media = <img src={asset(src)} alt={alt} loading={hero ? "eager" : "lazy"} decoding="async" style={style} />;
@@ -147,7 +158,10 @@ export function Figure({ src, video, loop, alt, caption, ratio, hero, small, med
   }
   const className = ["figure", hero && "is-hero", small && "is-small"].filter(Boolean).join(" ");
   return (
-    <figure className={className}>
+    <figure
+      className={className}
+      style={hero ? { width: `min(100%, ${heroMax}px, calc((100vh - ${heroOffset}px) * ${ratioNumber(ratio).toFixed(2)}))` } : undefined}
+    >
       {media}
       {caption && <figcaption>{caption}</figcaption>}
     </figure>

@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { links } from "@/data/links";
+import { asset } from "@/lib/asset";
 
 export default function About() {
   useEffect(() => {
@@ -12,7 +13,12 @@ export default function About() {
   return (
     <div className="page">
       <SiteHeader current="about" />
-      <main className="container">
+      <main className="container about-page">
+        <img
+          className="about-photo"
+          src={asset("/images/about/portrait.jpg")}
+          alt="Jasmine smiling in the desert, holding up a Super 8 camera"
+        />
         <section className="about">
           <h1>About</h1>
           <p>

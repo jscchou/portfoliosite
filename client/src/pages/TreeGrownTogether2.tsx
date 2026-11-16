@@ -27,6 +27,7 @@ export default function TreeGrownTogether2() {
       ]}
       sections={[
         { id: "overview", label: "Overview" },
+        { id: "project-video", label: "Project video" },
         { id: "controller-design", label: "Controller design" },
         { id: "key-decisions", label: "Key decisions" },
         { id: "outcome", label: "Outcome" },
@@ -37,6 +38,10 @@ export default function TreeGrownTogether2() {
           Tree, Grown Together 2.0 is a two-player narrative game. One player controls the sun and the other controls the
           rain. Together they will bring a Joshua Tree from a seed to a grown tree.
         </p>
+      </Section>
+
+      <Section id="project-video" title="Project introduction video">
+        <Figure video={img("intro-video.mp4")} withSound ratio="16 / 9" alt="Tree, Grown Together 2.0 project introduction video" />
       </Section>
 
       <Section id="controller-design" title="Controller design">
@@ -117,14 +122,17 @@ export default function TreeGrownTogether2() {
 
         <h3>03  Draw it by hand, then rebuild it in Unity with AI</h3>
         <Steps>
-          <Step title="01  Drawn and colored on paper" media={<Figure alt="Hand drawing" ratio="370 / 208" />}>
+          <Step
+            title="01  Drawn and colored on paper"
+            media={<Figure src={img("hand-drawing.jpg")} alt="Colored-pencil drawing on lined notebook paper: a young Joshua tree in an orange desert, its roots in a pool of water underground, with clouds and a yellow sun" mediaStyle={crop("82.4311% 34.2616%", "inset(3.6962% 1.8866% 7.092% 8.8516%)")} />}
+          >
             I drew and colored every element by hand on paper.
           </Step>
           <Step
             flipped
             title="02  Turned into pixel art"
             media={
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 12 }}>
+              <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 16 }}>
                 <Figure small src={img("pixel-day.png")} alt="Pixel-art daytime desert: a young Joshua tree under a cream sky and orange sun, its roots reaching a pool of water underground" caption="Day" />
                 <Figure small src={img("pixel-night.png")} alt="Pixel-art night desert: a grown Joshua tree under a starry indigo sky and full moon, its roots wrapped around a pool of water underground" caption="Night" />
               </div>
@@ -132,7 +140,7 @@ export default function TreeGrownTogether2() {
           >
             I used ChatGPT to turn the drawings into pixel art.
           </Step>
-          <Step title="03  Rebuilt in Unity 2D" media={<Figure alt="Generated Unity scene" ratio="370 / 208" />}>
+          <Step title="03  Rebuilt in Unity 2D" media={<Figure src={img("unity-scene.jpg")} alt="The Unity 2D editor with the Tree, Grown Together 2.0 title screen in the Scene view, the scene hierarchy on the left and the Roots sprite selected in the Inspector" />}>
             I gave those images to Claude, which recreated the scene in Unity 2D through Claude MCP. Finally had Claude turn
             my narrative and game design into Unity C# scripts.
           </Step>

@@ -48,7 +48,6 @@ export default function TreeGrownTogether() {
         { id: "overview", label: "Overview" },
         { id: "the-idea", label: "The Idea" },
         { id: "key-decisions", label: "Key decisions" },
-        { id: "outcome", label: "Outcome" },
       ]}
     >
       <Section id="overview" title="Overview">
@@ -153,14 +152,6 @@ export default function TreeGrownTogether() {
               </p>
             </div>
           ))}
-        </div>
-      </Section>
-
-      <Section id="outcome" title="Outcome">
-        <p>People interacting with Tree, Grown Together at the ITP 2025 Winter Show.</p>
-        <div className="pair">
-          <Figure ratio="370 / 208" alt="Visitors at the Winter Show, photo 1" />
-          <Figure ratio="370 / 208" alt="Visitors at the Winter Show, photo 2" />
         </div>
       </Section>
     </ProjectLayout>

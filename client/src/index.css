@@ -144,15 +144,18 @@ img, video { display: block; }
 .grid-empty { padding: 40px 0 80px; font-size: 14px; color: var(--muted); }
 
 /* ---------- About ---------- */
-.about { max-width: 760px; padding: 56px 0 80px; display: flex; flex-direction: column; gap: 16px; font-size: 14px; line-height: 24px; color: var(--text); }
+.about-page { padding-top: 56px; padding-bottom: 80px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 48px 72px; }
+.about-photo { display: block; flex: 0 0 220px; width: 220px; height: 220px; border-radius: 50%; object-fit: cover; object-position: 50% 100%; }
+.about { flex: 999 1 420px; min-width: 0; max-width: 760px; display: flex; flex-direction: column; gap: 16px; font-size: 14px; line-height: 24px; color: var(--text); }
 .about h1 { margin-bottom: 8px; font-size: 36px; line-height: 44px; font-weight: 400; color: var(--ink); }
 .about a { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Project pages ---------- */
-.project { padding-top: 28px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 72px; }
+.project { padding-top: 20px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 72px; }
+.project-top { display: flex; flex-direction: column; margin-bottom: -44px; }
 .back-link { align-self: flex-start; font-size: 14px; line-height: 19px; }
-.project-head { max-width: 840px; margin: 36px auto 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; }
-.project-head h1 { font-size: 54px; line-height: 62px; font-weight: 400; }
+.project-head { max-width: 840px; margin: 12px auto 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+.project-head h1 { font-size: 48px; line-height: 56px; font-weight: 400; }
 .project-head p { font-size: 21px; line-height: 32px; color: var(--text); }
 
 .facts { width: 100%; max-width: 840px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 0 48px; }
@@ -184,7 +187,8 @@ img, video { display: block; }
 .note { font-size: 14px; line-height: 21px; color: var(--soft); }
 
 .figure { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.figure.is-hero { gap: 12px; }
+/* The hero shrinks so the whole image fits on screen under the title (width set in Figure). */
+.figure.is-hero { margin: 0 auto; }
 .figure img, .figure video { width: 100%; object-fit: cover; background: var(--code-bg); }
 .figure figcaption { font-size: 14px; line-height: 21px; color: var(--text); }
 .figure.is-small figcaption { font-size: 13px; line-height: 18px; color: var(--muted); }
@@ -222,9 +226,9 @@ img, video { display: block; }
 .stage-table tbody tr:nth-child(even) { background: #f6f6f6; }
 
 /* Dig A Verse puzzle */
-.puzzle-block { display: flex; flex-direction: column; gap: 20px; }
-.puzzle { overflow-x: auto; background: #fff; border: 1px solid var(--hairline); padding: 32px 20px; }
-.puzzle-grid { display: flex; flex-direction: column; width: max-content; min-width: 100%; font: 400 16px/28px "Roboto Mono", ui-monospace, monospace; }
+.puzzle-block { display: flex; flex-direction: column; gap: 14px; }
+.puzzle { overflow-x: auto; background: #fff; border: 1px solid var(--hairline); padding: 20px; }
+.puzzle-grid { display: flex; flex-direction: column; width: max-content; min-width: 100%; font: 400 16px/24px "Roboto Mono", ui-monospace, monospace; }
 .puzzle-row { display: flex; }
 .puzzle-row span { flex: 1 0 18px; text-align: center; color: #5c5c5c; }
 .puzzle.is-revealed .puzzle-row span { color: #a8a8a8; }

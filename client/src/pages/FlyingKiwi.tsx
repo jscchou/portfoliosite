@@ -21,7 +21,7 @@ export default function FlyingKiwi() {
           hero
           video={img("hero.mp4")}
           loop
-          ratio="4 / 3"
+          ratio="991 / 703"
           alt="Gameplay: a kiwi bird stands on a grassy island by the sea, with floating islands, kiwi fruit to collect, a timer, hearts and a feather counter on screen"
           caption="A portion of the play through of the game. Kiwi bird ready to take flight."
         />
