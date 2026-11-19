@@ -1,4 +1,4 @@
-import ProjectLayout, { Figure, Section, num } from "@/components/ProjectLayout";
+import ProjectLayout, { Figure, ProcessDivider, Section, num } from "@/components/ProjectLayout";
 
 const img = (file: string) => `/images/tree-grown-together/${file}`;
 
@@ -58,6 +58,8 @@ export default function TreeGrownTogether() {
           resilience.
         </p>
       </Section>
+
+      <ProcessDivider />
 
       <Section id="the-idea" title="The Idea">
         <p>

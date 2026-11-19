@@ -1,4 +1,4 @@
-import ProjectLayout, { Figure, Section, Step, Steps, num } from "@/components/ProjectLayout";
+import ProjectLayout, { Figure, ProcessDivider, Section, Step, Steps, num } from "@/components/ProjectLayout";
 
 const img = (file: string) => `/images/mapo-tofu-maybe/${file}`;
 
@@ -28,7 +28,7 @@ export default function MapoTofu() {
         />
       }
       facts={[
-        ["My role", "Concept, Interaction Design, Programming with Claude Code"],
+        ["My role", "Concept, Interaction Design, Development"],
         ["Partner", "Althea Xiu (all visual design)"],
         ["Tools", "Webcam hand tracking, Claude AI, Gemini Nano Banana Pro API"],
         ["Year", "2026"],
@@ -58,6 +58,8 @@ export default function MapoTofu() {
           caption="Visitors cooking their own Mapo Tofu at the ITP 2026 Spring Show."
         />
       </Section>
+
+      <ProcessDivider />
 
       <Section id="key-decisions" title="Key decisions">
         <h3>01  Key Technical Decision</h3>

@@ -1,4 +1,4 @@
-import ProjectLayout, { Figure, Section } from "@/components/ProjectLayout";
+import ProjectLayout, { Figure, ProcessDivider, Section } from "@/components/ProjectLayout";
 
 const img = (file: string) => `/images/flying-kiwi/${file}`;
 
@@ -23,7 +23,7 @@ export default function FlyingKiwi() {
           loop
           ratio="991 / 703"
           alt="Gameplay: a kiwi bird stands on a grassy island by the sea, with floating islands, kiwi fruit to collect, a timer, hearts and a feather counter on screen"
-          caption="A portion of the play through of the game. Kiwi bird ready to take flight."
+          caption="Part of a playthrough: the kiwi bird is ready to take flight."
         />
       }
       factsLayout="wide"
@@ -42,6 +42,7 @@ export default function FlyingKiwi() {
       ]}
       sections={[
         { id: "overview", label: "Overview" },
+        { id: "producing", label: "Producing" },
         { id: "playthrough", label: "Playthrough" },
         { id: "playtest", label: "Playtest" },
         { id: "screenshots", label: "Screenshots" },
@@ -53,6 +54,24 @@ export default function FlyingKiwi() {
           kiwis within a time limit and avoiding the jumping eels. It is designed to feel serene: a way for players of all
           ages to destress and enjoy the serenity of a casual fly.
         </p>
+      </Section>
+
+      <ProcessDivider />
+
+      <Section id="producing" title="Producing">
+        <p>
+          As producer, I set the scope and schedule for a [NUMBER]-week build across a team of [NUMBER], and kept art,
+          technical and sound work moving in parallel.
+        </p>
+        <h3>01  [KEY TRADE-OFF, e.g. what we cut to ship on time]</h3>
+        <p>[What the choice was, why you made it, and what it protected in the experience.]</p>
+        <h3>02  Playtesting</h3>
+        <p>
+          I organized [NUMBER] playtests with [NUMBER] players. The biggest finding was [WHAT YOU LEARNED, e.g. motion
+          comfort in VR], so we [WHAT YOU CHANGED].
+        </p>
+        <h3>03  Sound and multisensory design</h3>
+        <p>[How you designed the music, sound and the fans for wind, and why they make the flight feel serene.]</p>
       </Section>
 
       <Section id="playthrough" title="Playthrough">

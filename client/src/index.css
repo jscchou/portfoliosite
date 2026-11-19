@@ -268,3 +268,25 @@ img, video { display: block; }
   *, *::before, *::after { transition-duration: .01ms !important; }
   .pc:hover, .pc:focus-visible, .pc:hover .pc-img, .pc:focus-visible .pc-img, .pc:hover .pc-text, .pc:focus-visible .pc-text { transform: none; }
 }
+
+/* ---------- Project pages: "Process & documentation" divider and the floating scroll cue ---------- */
+.process-divider { display: flex; align-items: center; gap: 16px; padding: 8px 0; scroll-margin-top: 24px; }
+.process-divider::before, .process-divider::after { content: ""; flex: 1; height: 1px; background: #d5d8dd; }
+.process-divider p { font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.float-cue {
+  position: fixed; left: 50%; bottom: 28px; z-index: 20; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px;
+  border-radius: 999px; background: rgba(255,255,255,.94); border: 1px solid #d5d8dd; box-shadow: 0 6px 18px rgba(0,0,0,.10);
+  font: inherit; font-size: 13px; line-height: 18px; color: var(--text); white-space: nowrap; cursor: pointer;
+  transition: opacity .3s ease, translate .3s ease;
+}
+.float-cue:hover { color: var(--ink); border-color: var(--ink); }
+.float-cue.is-hidden { opacity: 0; pointer-events: none; translate: 0 12px; }
+@keyframes cueBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+.cue-arrow { animation: cueBob 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .float-cue { transition: none; } .cue-arrow { animation: none; } }
+
+/* ---------- Side-by-side "Blender model / Built" pairs ---------- */
+.compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.compare .figure { gap: 6px; }
+.download-link { align-self: flex-start; font-size: 13px; line-height: 19px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }

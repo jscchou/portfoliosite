@@ -167,7 +167,7 @@ and Rex’s legs moved faster than before`}
         </p>
 
         <h3 className="is-spaced">02  Pick the rhyme first, then write the lines</h3>
-        <p>After created a few versions of the poem, these are the twelve rhyming pairs I settled on:</p>
+        <p>After creating a few versions of the poem, these are the twelve rhyming pairs I settled on:</p>
         <pre className="code">{rhymePairs}</pre>
         <p>
           However, Tracery chooses each element independently, so a line ending in “day” was never guaranteed to meet a

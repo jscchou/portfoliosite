@@ -19,6 +19,7 @@ export default function SiteFooter() {
               <p className="eyebrow">Elsewhere</p>
               <a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
               <a href={links.imdb} target="_blank" rel="noopener noreferrer">IMDb ↗</a>
+              <a href={links.email}>Email</a>
             </div>
           </nav>
         </div>

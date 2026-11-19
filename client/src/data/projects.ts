@@ -22,7 +22,7 @@ export const projects: Project[] = [
     title: "Tree, Grown Together 2.0",
     description: "Grow a Joshua tree with a friend",
     category: "Physical",
-    tags: ["#game", "#Unity2D", "#Arduino"],
+    tags: ["#Game", "#Unity2D", "#Arduino"],
     image: "/images/tree-grown-together-2/hero.jpg",
     alt: "A player using the sun flower and rope water sprayer on the Tree, Grown Together 2.0 arcade cabinet",
     position: "45% center",

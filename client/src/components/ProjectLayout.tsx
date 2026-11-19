@@ -37,9 +37,33 @@ function useActiveSection(ids: string[]) {
   return active;
 }
 
+/* Shows the floating "Scroll to see how I made it" button once the section just above the
+   "Process & documentation" divider is fully on screen, and hides it once the divider is reached. */
+function useProcessCue() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    function update() {
+      const divider = document.getElementById("process");
+      const above = divider?.previousElementSibling;
+      if (!divider || !above) return setShow(false);
+      const h = window.innerHeight;
+      setShow(above.getBoundingClientRect().bottom <= h && divider.getBoundingClientRect().top >= h * 0.35);
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+  return show;
+}
+
 /* Project page: centered title, hero, facts, then the story with a sticky "On this page" menu. */
 export default function ProjectLayout({ title, lede, hero, facts, factsLayout = "normal", sections, intro, children }: Props) {
   const active = useActiveSection(sections.map(s => s.id));
+  const showCue = useProcessCue();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -96,6 +120,19 @@ export default function ProjectLayout({ title, lede, hero, facts, factsLayout = 
           <article className="story">{children}</article>
         </div>
       </main>
+      <button
+        type="button"
+        className={showCue ? "float-cue" : "float-cue is-hidden"}
+        aria-hidden={!showCue}
+        tabIndex={showCue ? 0 : -1}
+        onClick={() => document.getElementById("process")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+      >
+        Scroll to see how I made it
+        <svg className="cue-arrow" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M10 4v12" />
+          <path d="M5 11l5 5 5-5" />
+        </svg>
+      </button>
       <SiteFooter />
     </div>
   );
@@ -173,15 +210,25 @@ export function Steps({ children }: { children: ReactNode }) {
   return <ol className="steps">{children}</ol>;
 }
 
-export function Step({ media, title, children, flipped }: { media: ReactNode; title: string; children: ReactNode; flipped?: boolean }) {
+export function Step({ media, title, children, flipped, extra }: { media: ReactNode; title: string; children: ReactNode; flipped?: boolean; extra?: ReactNode }) {
   return (
     <li className={flipped ? "step is-flipped" : "step"}>
       <div className="step-media">{media}</div>
       <div className="step-text">
         <p className="step-title">{title}</p>
         <p>{children}</p>
+        {extra}
       </div>
     </li>
+  );
+}
+
+/* Splits the story into what the project is (above) and how it was made (below). Pages with this divider get the floating scroll button. */
+export function ProcessDivider() {
+  return (
+    <div id="process" className="process-divider">
+      <p>Process &amp; documentation</p>
+    </div>
   );
 }
 

@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
-import ProjectLayout, { Figure, Section, Step, Steps } from "@/components/ProjectLayout";
+import ProjectLayout, { Figure, ProcessDivider, Section, Step, Steps } from "@/components/ProjectLayout";
+import { asset } from "@/lib/asset";
 
 const img = (file: string) => `/images/tree-grown-together-2/${file}`;
 
@@ -21,7 +22,7 @@ export default function TreeGrownTogether2() {
         />
       }
       facts={[
-        ["My role", <>Concept Development, Designer, Builder <br />(Solo Project)</>],
+        ["My role", <>Concept, Game Design, Physical Computing, Fabrication <br />(Solo project)</>],
         ["Tools", "Unity, C#, Unity MCP, Claude, ChatGPT, Arduino, Blender, Laser Cutting"],
         ["Year", "2026"],
       ]}
@@ -30,7 +31,6 @@ export default function TreeGrownTogether2() {
         { id: "project-video", label: "Project video" },
         { id: "controller-design", label: "Controller design" },
         { id: "key-decisions", label: "Key decisions" },
-        { id: "outcome", label: "Outcome" },
       ]}
     >
       <Section id="overview" title="Overview">
@@ -43,6 +43,8 @@ export default function TreeGrownTogether2() {
       <Section id="project-video" title="Project introduction video">
         <Figure video={img("intro-video.mp4")} withSound ratio="16 / 9" alt="Tree, Grown Together 2.0 project introduction video" />
       </Section>
+
+      <ProcessDivider />
 
       <Section id="controller-design" title="Controller design">
         <Steps>
@@ -88,7 +90,7 @@ export default function TreeGrownTogether2() {
         <p>
           I got to know the Joshua tree, a cute and wonderfully weird tree, while working on a feature film crew in Los
           Angeles. The science behind it, and the way it came to occupy its land, inspired me so much that I decided if I
-          want to tell a store about growth and resilient, it is the best subject.
+          want to tell a story about growth and resilience, it is the best subject.
         </p>
 
         <h3>02  Package the whole game in a window-box arcade cabinet</h3>
@@ -141,29 +143,45 @@ export default function TreeGrownTogether2() {
             I used ChatGPT to turn the drawings into pixel art.
           </Step>
           <Step title="03  Rebuilt in Unity 2D" media={<Figure src={img("unity-scene.jpg")} alt="The Unity 2D editor with the Tree, Grown Together 2.0 title screen in the Scene view, the scene hierarchy on the left and the Roots sprite selected in the Inspector" />}>
-            I gave those images to Claude, which recreated the scene in Unity 2D through Claude MCP. Finally had Claude turn
-            my narrative and game design into Unity C# scripts.
+            I designed the game loop and how each sensor drives the game, then used Claude MCP to speed up scene setup and C#
+            scripting.
           </Step>
         </Steps>
 
         <h3>04  Design the arcade box around the player</h3>
+        <p>I modeled the whole cabinet in Blender before cutting any wood. Each step below shows the model next to the finished build.</p>
         <Steps>
           <Step
             title="01  Slope the platform toward the player"
-            media={<Figure src={img("sloped-platform.jpg")} ratio="3 / 2" alt="Three-quarter view of the cabinet showing the controller platform angled toward the player in front of the screen" mediaStyle={crop("35.5415% 83.8943%", "inset(47.6784% 36.6376% 9.1531% 20.2015%)")} />}
+            media={
+              <Compare
+                model={<Figure small src={img("blender-platform.jpg")} ratio="3 / 2" caption="Blender model" alt="Blender render of the controller platform and its box, showing how the sloped platform slots into the panels" mediaStyle={{ objectPosition: "50% 45%" }} />}
+                built={<Figure small src={img("sloped-platform.jpg")} ratio="3 / 2" caption="Built" alt="Three-quarter view of the cabinet showing the controller platform angled toward the player in front of the screen" mediaStyle={crop("35.5415% 83.8943%", "inset(47.6784% 36.6376% 9.1531% 20.2015%)")} />}
+              />
+            }
           >
             The controller platform slopes toward the player, so the whole flower bed is easy to see.
           </Step>
           <Step
             flipped
             title="02  Drill holes for the cables"
-            media={<Figure src={img("cable-holes.jpg")} ratio="3 / 2" alt="Inside the open back: cables running down from the platform to the breadboard" mediaStyle={crop("36.8269% 88.8448%", "inset(51.2172% 36.4227% 6.4307% 21.2326%)")} />}
+            media={
+              <Compare
+                model={<Figure small src={img("blender-cable-holes.jpg")} ratio="3 / 2" caption="Blender model" alt="Blender render of the full cabinet, with the cable slot and holes cut into the controller platform" mediaStyle={{ objectPosition: "50% 55%" }} />}
+                built={<Figure small src={img("cable-holes.jpg")} ratio="3 / 2" caption="Built" alt="Inside the open back: cables running down from the platform to the breadboard" mediaStyle={crop("36.8269% 88.8448%", "inset(51.2172% 36.4227% 6.4307% 21.2326%)")} />}
+              />
+            }
           >
             Holes drilled in the platform let the cables drop down to the breadboard behind it.
           </Step>
           <Step
             title="03  Build a compartment for the monitor"
-            media={<Figure src={img("monitor-compartment.jpg")} ratio="3 / 2" alt="Angled back view with the panel removed: the portable monitor seated in its compartment above a slotted wooden support, wiring below" mediaStyle={crop("43.3141% 48.2626%", "inset(19.1091% 22.4507% 20.485% 17.1547%)")} />}
+            media={
+              <Compare
+                model={<Figure small src={img("blender-monitor.jpg")} ratio="3 / 2" caption="Blender model" alt="Blender render of the inner panels and pillars under the monitor compartment" mediaStyle={{ objectPosition: "50% 60%" }} />}
+                built={<Figure small src={img("monitor-compartment.jpg")} ratio="3 / 2" caption="Built" alt="Angled back view with the panel removed: the portable monitor seated in its compartment above a slotted wooden support, wiring below" mediaStyle={crop("43.3141% 48.2626%", "inset(19.1091% 22.4507% 20.485% 17.1547%)")} />}
+              />
+            }
           >
             A compartment made to fit my exact portable monitor, which slides in perfectly. Wood panels underneath hold it
             and keep the whole structure sturdy.
@@ -171,30 +189,40 @@ export default function TreeGrownTogether2() {
           <Step
             flipped
             title="04  Make the back panel slide"
-            media={<Figure src={img("back-panel.jpg")} ratio="3 / 2" alt="The closed sliding back panel with a half-moon opening at the bottom for the cables" />}
+            media={
+              <Compare
+                model={<Figure small src={img("blender-back-panel.jpg")} ratio="3 / 2" caption="Blender model: first back panel" alt="Blender render of the cabinet from the back, showing the first iteration of the back panel" mediaStyle={{ objectPosition: "50% 55%" }} />}
+                built={<Figure small src={img("back-panel.jpg")} ratio="3 / 2" caption="Built" alt="The closed sliding back panel with a half-moon opening at the bottom for the cables" />}
+              />
+            }
           >
             The sliding back panel, cut from discarded plywood, with a half-moon opening for the cables.
           </Step>
+          <Step
+            title="05  Get it ready for laser cutting"
+            media={
+              <div className="compare" style={{ gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.5fr)" }}>
+                <Figure small src={img("blender-joints.jpg")} ratio="1 / 1" caption="Finger joints in Blender" alt="Close-up Blender render of the interlocking finger joints at the cabinet corner" />
+                <Figure small src={img("lasercut-layout.png")} ratio="3 / 2" caption="The laser-cut layout in Illustrator" alt="Overview of the Illustrator file: every cabinet panel laid out as red cut lines and labeled, including the back panels, base, sides, bezel, top, deck, screen rails and shelf posts" mediaStyle={{ objectFit: "contain", background: "#fff" }} />
+              </div>
+            }
+            extra={<a className="download-link" href={asset("/files/arcadebox_final.zip")} download="arcadebox_final.zip">See my Blender file ↓</a>}
+          >
+            With Claude’s help, I added kerf to the joints in Blender and turned the panels into an Illustrator file for
+            laser cutting.
+          </Step>
         </Steps>
-
-        <h3>05  From a downloaded model to a laser-cut cabinet</h3>
-        <ol className="numbered">
-          <li>I started from a desktop arcade cabinet model downloaded from [SOURCE].</li>
-          <li>Claude adapted it into a first window-box version and gave me a Blender file.</li>
-          <li>I refined the details myself in Blender.</li>
-          <li>Claude calculated the kerf and added interlocking joints so the panels could be laser cut. This took a few iterations.</li>
-          <li>I did a final pass in Blender to make sure every hole and measurement was to scale.</li>
-          <li>Finally, I laser cut it.</li>
-        </ol>
-      </Section>
-
-      <Section id="outcome" title="Outcome">
-        <p>The project was shown publicly at the OnConnect() show at Living Gallery in Brooklyn, NY, in Oct 2026.</p>
-        <div className="pair">
-          <Figure src={img("outcome-1.jpg")} ratio="3 / 2" alt="A player moving the sun flower while aiming the sprayer; the screen reads Move the sun into a gap in the clouds" />
-          <Figure src={img("outcome-2.jpg")} ratio="3 / 2" alt="Three-quarter view of the cabinet showing the start screen and the flower bed" />
-        </div>
       </Section>
     </ProjectLayout>
+  );
+}
+
+/* A Blender render next to the photo of the finished build. */
+function Compare({ model, built }: { model: React.ReactNode; built: React.ReactNode }) {
+  return (
+    <div className="compare">
+      {model}
+      {built}
+    </div>
   );
 }
