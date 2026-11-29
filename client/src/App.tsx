@@ -29,6 +29,23 @@ export default function App() {
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
 
+  // Browsers paint the area you can pull past the page edge with the root colour: keep it white near
+  // the top and black (the footer colour) past the middle of the page.
+  useEffect(() => {
+    const root = document.documentElement;
+    const update = () => {
+      const max = root.scrollHeight - window.innerHeight;
+      root.classList.toggle("past-midpoint", max > 0 && window.scrollY > max / 2);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [route]);
+
   const project = route.match(/^project\/([a-z0-9-]+)/)?.[1];
   const ProjectPage = project ? projectPages[project] : undefined;
   if (ProjectPage) return <ProjectPage key={project} />;

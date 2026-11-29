@@ -51,8 +51,8 @@ export default function FlyingKiwi() {
       <Section id="overview" title="Overview">
         <p>
           Flying Kiwi is a VR 3D platformer where players become a kiwi bird and fly from island to island, collecting
-          kiwis within a time limit and avoiding the jumping eels. It is designed to feel serene: a way for players of all
-          ages to destress and enjoy the serenity of a casual fly.
+          kiwis within a time limit and avoiding the jumping eels. It is designed to feel serene: a calm, casual flight for
+          players of all ages to unwind.
         </p>
       </Section>
 
@@ -60,18 +60,25 @@ export default function FlyingKiwi() {
 
       <Section id="producing" title="Producing">
         <p>
-          As producer, I set the scope and schedule for a [NUMBER]-week build across a team of [NUMBER], and kept art,
-          technical and sound work moving in parallel.
+          As producer, I set the scope and schedule for a 2-week build across a team of 3, and kept art, technical and
+          sound work moving in parallel.
         </p>
-        <h3>01  [KEY TRADE-OFF, e.g. what we cut to ship on time]</h3>
-        <p>[What the choice was, why you made it, and what it protected in the experience.]</p>
-        <h3>02  Playtesting</h3>
+        <h3>01  Keep the idea simple, playful and distinct enough to ship in two weeks</h3>
         <p>
-          I organized [NUMBER] playtests with [NUMBER] players. The biggest finding was [WHAT YOU LEARNED, e.g. motion
-          comfort in VR], so we [WHAT YOU CHANGED].
+          The core idea is simple: a kiwi bird, which can’t fly in real life, flies from island to island collecting kiwi
+          fruit. The whole experience is meant to feel serene and peaceful rather than intense, and I made sure every
+          decision we made served those two goals.
         </p>
-        <h3>03  Sound and multisensory design</h3>
-        <p>[How you designed the music, sound and the fans for wind, and why they make the flight feel serene.]</p>
+        <h3>02  Sound and multisensory design</h3>
+        <p>
+          With a small team and a tight timeline, I also designed the sound and music, and connected a fan to Unreal
+          Engine so it blows whenever the player glides. Players feel the wind as they fly.
+        </p>
+        <h3>03  Pitching and playtesting</h3>
+        <p>
+          I packaged the idea and prepared the pitch deck, and led our submission to the NYC XR Guild Playtest Day.
+          During development, I also organized about 20 playtests with around 10 players.
+        </p>
       </Section>
 
       <Section id="playthrough" title="Playthrough">
