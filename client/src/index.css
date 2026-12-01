@@ -63,6 +63,15 @@ img, video { display: block; }
 .site-footer { background: var(--footer-bg); color: #fff; }
 .site-footer .container { padding-top: 36px; padding-bottom: 36px; }
 .footer-simple { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
+.to-top {
+  position: fixed; left: 50%; bottom: 24px; z-index: 20; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 14px;
+  border-radius: 999px; background: rgba(255,255,255,.96); border: 1px solid #d5d8dd; box-shadow: 0 6px 18px rgba(0,0,0,.18);
+  font: inherit; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink); white-space: nowrap;
+  transition: opacity .25s ease, translate .25s ease;
+}
+.to-top:hover { border-color: var(--ink); }
+.to-top.is-hidden { opacity: 0; pointer-events: none; translate: 0 10px; }
 .footer-copy { font-size: 15px; line-height: 23px; color: rgba(255,255,255,.6); }
 .footer-links { display: flex; gap: 12px 28px; flex-wrap: wrap; }
 .footer-links a { font-size: 15px; line-height: 23px; color: #fff; }
@@ -163,7 +172,17 @@ img, video { display: block; }
 .about a { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Project pages ---------- */
-.project { padding-top: 20px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 72px; }
+/* Project pages: the header and "Back to work" are both pinned while scrolling. The header's negative top lets
+   part of its top padding scroll away so it is a little slimmer. "Back to work" floats on its own under the name
+   (no bar behind it), so the content stays visible around it. */
+.project-bar { position: sticky; top: -18px; z-index: 30; background: var(--bg); }
+.project-bar .header-row { padding-bottom: 20px; }
+.back-row { position: sticky; top: var(--header-h, 59px); z-index: 29; padding-top: 12px; padding-bottom: 12px; pointer-events: none; }
+.back-row .back-link {
+  pointer-events: auto; display: inline-block; margin-left: -10px; padding: 3px 10px;
+  border-radius: 999px; background: var(--bg);
+}
+.project { padding-top: 8px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 72px; }
 .project-top { display: flex; flex-direction: column; margin-bottom: -44px; }
 .back-link { align-self: flex-start; font-size: 14px; line-height: 19px; }
 .project-head { max-width: 840px; margin: 12px auto 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
@@ -180,14 +199,14 @@ img, video { display: block; }
 }
 
 .project-body { width: 100%; max-width: 1224px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: flex-start; }
-.toc { position: sticky; top: 24px; flex: 1 1 140px; min-width: 0; max-width: 160px; display: flex; flex-direction: column; gap: 10px; padding-top: 8px; }
+.toc { position: sticky; top: calc(var(--bar-h, 100px) + 24px); flex: 1 1 140px; min-width: 0; max-width: 160px; display: flex; flex-direction: column; gap: 10px; padding-top: 8px; }
 .toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 24px; }
 .toc li { flex: 1 0 130px; }
 .toc a { display: block; padding: 4px 0 4px 10px; border-left: 2px solid var(--toc-rail); font-size: 13px; line-height: 19px; color: var(--muted); }
 .toc a[aria-current="true"] { border-left-color: var(--ink); font-weight: 600; color: var(--ink); }
 
 .story { flex: 1 1 560px; min-width: 0; max-width: 1000px; display: flex; flex-direction: column; gap: 72px; font-size: 18px; line-height: 31px; color: var(--text); }
-.story-section { display: flex; flex-direction: column; gap: 22px; scroll-margin-top: 24px; }
+.story-section { display: flex; flex-direction: column; gap: 22px; scroll-margin-top: calc(var(--bar-h, 0px) + 24px); }
 .story-section h2 { font-size: 30px; line-height: 38px; font-weight: 700; color: var(--heading); }
 .story-section h3 { font-size: 21px; line-height: 30px; font-weight: 600; color: var(--heading); white-space: pre-wrap; }
 .story-section h3.is-spaced { margin-top: 18px; }
@@ -282,7 +301,7 @@ img, video { display: block; }
 }
 
 /* ---------- Project pages: "Process & documentation" divider and the floating scroll cue ---------- */
-.process-divider { display: flex; align-items: center; gap: 16px; padding: 8px 0; scroll-margin-top: 24px; }
+.process-divider { display: flex; align-items: center; gap: 16px; padding: 8px 0; scroll-margin-top: calc(var(--bar-h, 0px) + 24px); }
 .process-divider::before, .process-divider::after { content: ""; flex: 1; height: 1px; background: #d5d8dd; }
 .process-divider p { font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .float-cue {

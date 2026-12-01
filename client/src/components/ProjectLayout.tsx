@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
 import { asset } from "@/lib/asset";
@@ -60,10 +60,33 @@ function useProcessCue() {
   return show;
 }
 
+/* The header and "Back to work" stay pinned at the top while scrolling. This measures how much screen
+   height they take, so the "On this page" menu and section jumps can sit just below them. */
+function usePinnedHeight() {
+  const header = useRef<HTMLDivElement>(null);
+  const back = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = useState({ header: 59, total: 108 });
+  useEffect(() => {
+    const h = header.current, b = back.current;
+    if (!h || !b || typeof ResizeObserver === "undefined") return;
+    const measure = () => {
+      const header = h.offsetHeight + parseFloat(getComputedStyle(h).top || "0");
+      setHeight({ header, total: header + b.offsetHeight });
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(h);
+    observer.observe(b);
+    measure();
+    return () => observer.disconnect();
+  }, []);
+  return { headerRef: header, backRef: back, headerHeight: height.header, totalHeight: height.total };
+}
+
 /* Project page: centered title, hero, facts, then the story with a sticky "On this page" menu. */
 export default function ProjectLayout({ title, lede, hero, facts, factsLayout = "normal", sections, intro, children }: Props) {
   const active = useActiveSection(sections.map(s => s.id));
   const showCue = useProcessCue();
+  const pinned = usePinnedHeight();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -77,11 +100,15 @@ export default function ProjectLayout({ title, lede, hero, facts, factsLayout = 
   }
 
   return (
-    <div className="page">
-      <SiteHeader size="large" current="work" />
+    <div className="page" style={{ "--header-h": `${pinned.headerHeight}px`, "--bar-h": `${pinned.totalHeight}px` } as CSSProperties}>
+      <div ref={pinned.headerRef} className="project-bar">
+        <SiteHeader size="large" current="work" />
+      </div>
+      <div ref={pinned.backRef} className="container back-row">
+        <a className="back-link" href="#work">← Back to work</a>
+      </div>
       <main className="container project">
         <div className="project-top">
-          <a className="back-link" href="#work">← Back to work</a>
           <div className="project-head">
             <h1>{title}</h1>
             <p>{lede}</p>
