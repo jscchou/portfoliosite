@@ -1,97 +1,110 @@
-import ProjectLayout, { Figure, ProcessDivider, Section, Step, Steps, num } from "@/components/ProjectLayout";
+import { useEffect, useRef, useState } from "react";
+import ProjectPage, { StageHero, TitleBand } from "@/components/ProjectPage";
+import FeatureVideo from "@/components/FeatureVideo";
+import { asset } from "@/lib/asset";
 
-const img = (file: string) => `/images/mapo-tofu-maybe/${file}`;
+const STEPS = [
+  { label: "Wave to start", alt: "A hand waves at the start screen to begin" },
+  { label: "Pick ingredients", alt: "Dragging ingredients into the prep basket" },
+  { label: "Choose cookware", alt: "Dragging a pan onto the stovetop" },
+  { label: "Cook in your order", alt: "Adding ingredients to the pan while the recipe is written out", desc: "As you cook, the station writes each choice into a blank recipe." },
+  { label: "Let it cook", alt: "The dish cooking", desc: "Now, wait for the magic." },
+  { label: "Your Mapo Tofu", alt: "The finished Mapo Tofu appears, with its recipe", desc: "Your ingredients and choices go to Google’s Nano Banana AI, which serves back a Mapo Tofu that’s yours alone." },
+  { label: "Name it and share", alt: "Naming the dish and adding it to the collection" },
+  { label: "Join the collection", alt: "The Mapo Tofu collection, where every dish is kept" },
+].map((step, i) => ({ ...step, src: asset(`/images/mapo-tofu-maybe/steps/step-${i + 1}.mp4`) }));
 
-const steps = [
-  { title: "Game start", text: "Wave a hand to begin.", alt: "Step 1 screen: game start", image: "web/start.jpg" },
-  { title: "Pick the ingredients", text: "Shop whatever you like. You get to decide what to cook and what not.", alt: "Step 2 screen: ingredient shop", image: "web/pick-ingredient.jpg" },
-  { title: "Choose a cookware", text: "Pick the pot or pan the dish is made in.", alt: "Step 3 screen: cookware choice", image: "web/pick-a-cookware.jpg" },
-  { title: "Turn on the fire", text: "Put the ingredients in, in the order you like. A window on the right transcribes your steps into a recipe.", alt: "Step 4 screen: cooking with recipe window", image: "web/putting-in-ingredients-in-your-order.jpg" },
-  { title: "Let it cook", text: "Ready? Let it cook for a bit.", alt: "Step 5 screen: cooking", image: "web/cooking.jpg" },
-  { title: "Your own Mapo Tofu", text: "The system generates a dish from your choices.", alt: "Step 6 screen: generated dish", image: "web/you-get-your-mapo-tofu.jpg" },
-  { title: "Share your recipe", text: "Choose to showcase the result, and the process behind it, with others.", alt: "Step 7 screen: share", image: "web/add-to-collection.jpg" },
-  { title: "The Great Wall of Mapo Tofu", text: "Everyone’s Mapo Tofu is preserved on the wall.", alt: "Step 8 screen: Great Wall of Mapo Tofu", image: "web/the-great-wall-of-mapo-tofu.jpg" },
-];
+/* The clips play through in order (each once, then the next); the list shows where you are, and tapping a step jumps to it. */
+function StepPlayer() {
+  const [current, setCurrent] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const video = useRef<HTMLVideoElement>(null);
+  const step = STEPS[current];
+
+  useEffect(() => {
+    const v = video.current;
+    if (!v) return;
+    v.muted = true;
+    setProgress(0);
+    v.play().catch(() => {});
+  }, [current]);
+
+  return (
+    <div className="cb">
+      <div className="cb-col">
+        <div className="cb-media">
+          <video
+            ref={video}
+            className="cb-video"
+            src={step.src}
+            aria-label={step.alt}
+            muted
+            playsInline
+            autoPlay
+            preload="auto"
+            onTimeUpdate={e => { const v = e.currentTarget; if (v.duration) setProgress(v.currentTime / v.duration); }}
+            onEnded={() => setCurrent((current + 1) % STEPS.length)}
+          />
+          <p className="cb-cap" aria-hidden="true">{String(current + 1).padStart(2, "0")} / {String(STEPS.length).padStart(2, "0")}</p>
+        </div>
+        <p className="cb-desc" aria-live="polite">{step.desc ?? ""}</p>
+      </div>
+      <ol className="cb-list" aria-label="Steps">
+        {STEPS.map((s, i) => (
+          <li key={s.label}>
+            <button
+              type="button"
+              className={i === current ? "cb-btn is-on" : "cb-btn"}
+              aria-current={i === current ? "step" : undefined}
+              onClick={() => { if (i === current && video.current) { video.current.currentTime = 0; video.current.play().catch(() => {}); } else setCurrent(i); }}
+            >
+              <span className="cb-n">Step {i + 1}</span>
+              <span className="cb-l">{s.label}</span>
+              <span className="cb-bar" aria-hidden="true">
+                <span className="cb-fill" style={{ width: i === current ? `${progress * 100}%` : "0%" }} />
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
 
 export default function MapoTofu() {
   return (
-    <ProjectLayout
-      title="Mapo Tofu, Maybe"
-      lede="An interactive exhibition about food heritage where visitors cook their own Mapo Tofu with their hands, and add it to a shared wall of recipes."
-      hero={
-        <Figure
-          hero
-          src={img("hero.jpg")}
-          alt="A visitor using hand gestures to drag ingredients on a large Mapo Tofu, Maybe screen"
-          ratio="936 / 526"
-          caption="People interacting with Mapo Tofu, Maybe at the ITP 2026 Spring Show"
-        />
-      }
-      facts={[
-        ["My role", "Concept, Interaction Design, Development"],
-        ["Partner", "Althea Xiu (all visual design)"],
-        ["Tools", "Webcam hand tracking, Claude AI, Gemini Nano Banana Pro API"],
-        ["Year", "2026"],
-      ]}
-      sections={[
-        { id: "overview", label: "Overview" },
-        { id: "key-decisions", label: "Key decisions" },
-      ]}
-    >
-      <Section id="overview" title="Overview">
-        <p>
-          <em>Mapo Tofu, Maybe</em> is an interactive exhibition that brings to life the food and cultural heritage
-          research of scholar and NYU professor Fabio Parasecoli.
-        </p>
-        <p>
-          Through Mapo Tofu, a traditional Sichuan dish with countless variations across Asian countries and cultures, the
-          exhibition embodies a key idea from Parasecoli’s research: food heritage is shaped through a process of
-          co-creation, there isn’t an “orthodox” recipe for a dish. Reimagined as a participatory museum,{" "}
-          <em>Mapo Tofu, Maybe</em> invites visitors to craft their own version of Mapo Tofu and share their recipes and
-          final product with others.
-        </p>
-        <Figure
-          video={img("visitors-cooking.mp4")}
-          loop
-          ratio="16 / 9"
-          alt="Visitors using hand gestures to cook their own Mapo Tofu on the projected screen"
-          caption="Visitors cooking their own Mapo Tofu at the ITP 2026 Spring Show."
-        />
-      </Section>
+    <ProjectPage title="Mapo Tofu, Maybe" more={["dig-a-verse", "tree-grown-together-2", "flying-kiwi"]}>
+      <StageHero
+        src={asset("/images/home/mapo-tofu-maybe.jpg")}
+        alt="A visitor using hand gestures to drag ingredients on a large Mapo Tofu, Maybe screen"
+        position="center 42%"
+      />
+      <TitleBand
+        title="Mapo Tofu, Maybe"
+        lede="An interactive kitchen where everyone helps shape the heritage of a dish."
+        meta={[
+          { label: "Role", value: "Concept, interaction design, programming" },
+          { label: "Partner", value: "Althea Xiu (visual design)" },
+          { label: "Tools", value: "Webcam hand tracking, Claude Code, Gemini Nano Banana Pro API" },
+          { label: "Year", value: "2026" },
+        ]}
+      />
+      <FeatureVideo
+        src={asset("/images/mapo-tofu-maybe/visitors-cooking.mp4")}
+        label="Visitors using hand gestures to cook their own Mapo Tofu on the projected screen"
+      />
 
-      <ProcessDivider />
+      <section className="wrap idea" aria-label="The idea">
+        <p className="hd statement">There’s no right recipe. Every visitor cooks their own.</p>
+        <p className="idea-note">Based on the food heritage research of NYU professor Fabio Parasecoli.</p>
+      </section>
 
-      <Section id="key-decisions" title="Key decisions">
-        <h3>01  Key Technical Decision</h3>
-        <p>
-          Designed by human hands and built with Claude Code, the project runs as a web-based experience. The system
-          connects to the Gemini Nano Banana API, which generates a unique Mapo Tofu for each participant based on their
-          choice of ingredients.
-        </p>
-        <h3>02  User Flow At A Glance</h3>
-        <p>Participants make their own Mapo Tofu through a projected interface mapped to the webcam’s detection area.</p>
-        <Steps>
-          {steps.map((step, i) => (
-            <Step
-              key={step.title}
-              flipped={i % 2 === 1}
-              title={`${num(i)}  ${step.title}`}
-              media={<Figure src={img(step.image)} alt={step.alt} ratio="16 / 10" />}
-            >
-              {step.text}
-            </Step>
-          ))}
-        </Steps>
-      </Section>
-
-      <Section>
-        <Figure
-          video={img("user-flow.mp4")}
-          ratio="4 / 3"
-          alt="The complete Mapo Tofu, Maybe user flow, from waving to start through cooking to the shared wall of recipes"
-          caption="The complete user flow."
-        />
-      </Section>
-    </ProjectLayout>
+      <section className="gray-band" aria-labelledby="play-title">
+        <div className="wrap">
+          <h2 id="play-title" className="sec-h2">How it plays</h2>
+          <StepPlayer />
+        </div>
+      </section>
+    </ProjectPage>
   );
 }

@@ -20,13 +20,12 @@ function useNearBottom(distance = 160) {
   return near;
 }
 
-/* Black, one-row footer: copyright on the left, links on the right. A small "Back to top" button
-   floats at the bottom centre of the screen once the reader reaches the end of the page. */
+/* Black, one-row footer. A square "Back to top" button floats at the bottom centre near the end of the page. */
 export default function SiteFooter() {
   const nearBottom = useNearBottom();
   return (
     <footer className="site-footer">
-      <div className="container footer-simple">
+      <div className="wide">
         <p className="footer-copy">© 2026 Jasmine S.C. Chou</p>
         <nav className="footer-links" aria-label="Footer">
           <a href="#work">Work</a>

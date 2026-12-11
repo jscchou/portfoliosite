@@ -1,5 +1,5 @@
 import { useState } from "react";
-import ProjectLayout, { Section } from "@/components/ProjectLayout";
+import ProjectPage, { TitleBand } from "@/components/ProjectPage";
 import { RULES } from "./digAVerseData";
 
 /* ---------- Poem + puzzle generator (JavaScript port of the Python notebook) ---------- */
@@ -102,15 +102,12 @@ function PuzzleBlock() {
           })}
         </div>
       </div>
-      <p className="puzzle-note">
-        Find the hidden poem of a little T-Rex’s adventure in the puzzle above! And then you can hit generate to get a new
-        poem.
-      </p>
+      <p className="puzzle-note">Find the hidden poem of a little T-Rex’s adventure in the puzzle above!</p>
       <div className="puzzle-actions">
-        <button className="button" type="button" onClick={() => { setPuzzle(buildPuzzle()); setRevealed(false); }}>
+        <button className="square-btn" type="button" onClick={() => { setPuzzle(buildPuzzle()); setRevealed(false); }}>
           Generate a new poem
         </button>
-        <button className="button is-quiet" type="button" onClick={() => setRevealed(v => !v)} aria-expanded={revealed}>
+        <button className="square-btn is-quiet" type="button" onClick={() => setRevealed(v => !v)} aria-expanded={revealed}>
           {revealed ? "Hide the answer" : "Reveal the answer"}
         </button>
       </div>
@@ -121,91 +118,94 @@ function PuzzleBlock() {
 
 export default function DigAVerse() {
   return (
-    <ProjectLayout
-      title="Dig A Verse"
-      lede="A generative poetry machine that writes tiny dinosaur poems, then buries each one inside a word-search puzzle."
-      intro={<PuzzleBlock />}
-      facts={[
-        ["My role", "Concept, Writing, Programming (Solo Project)"],
-        ["Tools", "Python, Tracery, Claude (for consultation)"],
-        ["Year", "2026"],
-      ]}
-      sections={[
-        { id: "overview", label: "Overview" },
-        { id: "inspiration", label: "Inspiration" },
-        { id: "key-decisions", label: "Key decisions" },
-      ]}
-    >
-      <Section id="overview" title="Overview">
-        <p>
-          Dig a Verse is a generative poetry machine that writes a four-line poem about a little T-Rex's adventure, then
-          buries each one inside a word-search puzzle.
-        </p>
-      </Section>
+    <ProjectPage title="Dig A Verse" more={["mapo-tofu-maybe", "tree-grown-together", "flying-kiwi"]}>
+      <div className="wide top-main">
+        <PuzzleBlock />
 
-      <Section id="inspiration" title="Inspiration">
-        <p>
-          This project started as a study of children’s literature through Tracery. I wanted to experiment with ways to
-          abstract the structure of a children’s story into code. For my protagonist, I went with the undefeated champion
-          of childhood: dinosaurs.
-        </p>
-      </Section>
+        <TitleBand
+          overlap={false}
+          title="Dig A Verse"
+          lede="A generator that buries tiny dinosaur poems in a word search. Dig one up."
+          meta={[
+            { label: "My role", value: "Concept, Writing, Programming (Solo Project)" },
+            { label: "Tools", value: "Python, Tracery, Claude" },
+            { label: "Year", value: "2026" },
+          ]}
+        />
 
-      <Section id="key-decisions" title="Key decisions">
-        <h3 className="is-spaced">01  Write the poems myself</h3>
-        <p>
-          Before writing any code, I wrote the poem by hand, about a young T-rex slipping away on an adventure, with one
-          story beat per line.
-          <br /><br />
-          This was the very first version:
-        </p>
-        <p className="poem-box">
-          {`Mighty Little Rex crept past the gate one day
+        <div className="article" style={{ maxWidth: 1000 }}>
+          <section id="overview">
+            <h2>Overview</h2>
+            <p>
+              Dig a Verse is a generative poetry machine that writes a four-line poem about a little T-Rex's adventure,
+              then buries each one inside a word-search puzzle.
+            </p>
+          </section>
+
+          <section id="inspiration">
+            <h2>Inspiration</h2>
+            <p>
+              This project started as a study of children’s literature through Tracery. I wanted to experiment with ways to
+              abstract the structure of a children’s story into code. For my protagonist, I went with the undefeated
+              champion of childhood: dinosaurs.
+            </p>
+          </section>
+
+          <section id="key-decisions">
+            <h2>Key decisions</h2>
+
+            <h3 className="h3-gap">{"01  Write the poems myself"}</h3>
+            <p>
+              Before writing any code, I wrote the poem by hand, about a young T-rex slipping away on an adventure, with one
+              story beat per line.
+              <br /><br />
+              This was the very first version:
+            </p>
+            <p className="poem-box">{`Mighty Little Rex crept past the gate one day
 and deep into the Fern Forest made his way
 Old Spinosaurus let out one great roar
-and Rex’s legs moved faster than before`}
-        </p>
+and Rex’s legs moved faster than before`}</p>
 
-        <h3 className="is-spaced">02  Pick the rhyme first, then write the lines</h3>
-        <p>After creating a few versions of the poem, these are the twelve rhyming pairs I settled on:</p>
-        <pre className="code">{rhymePairs}</pre>
-        <p>
-          However, Tracery chooses each element independently, so a line ending in “day” was never guaranteed to meet a
-          line ending in “way.”
-          <br /><br />
-          The rhymes kept breaking, and the words also carried different meanings, some about time, some about place.
-          <br /><br />
-          The solution was to use nested dictionaries.
-          <br /><br />
-          The outer layer holds the swappable name and adj lists plus two groups of pairs, a_pairs for the first two lines
-          and b_pairs for the last two:
-        </p>
-        <pre className="code">{rulesSnippet}</pre>
-        <p>Each pair keeps its two rhyme words together with the candidate lines written to end on them:</p>
-        <pre className="code">{pairSnippet}</pre>
-        <p>
-          generate_poem() picks one a_pair and one b_pair, pulls a candidate line for each of the four slots, expands them
-          with Tracery, and substitutes the rhyme words back in at the line ends, so the rhyme is guaranteed every time, in
-          correct context.
-        </p>
+            <h3 className="h3-gap">{"02  Pick the rhyme first, then write the lines"}</h3>
+            <p>After creating a few versions of the poem, these are the twelve rhyming pairs I settled on:</p>
+            <pre className="code">{rhymePairs}</pre>
+            <p>
+              However, Tracery chooses each element independently, so a line ending in “day” was never guaranteed to meet a
+              line ending in “way.”
+              <br /><br />
+              The rhymes kept breaking, and the words also carried different meanings, some about time, some about place.
+              <br /><br />
+              The solution was to use nested dictionaries.
+              <br /><br />
+              The outer layer holds the swappable name and adj lists plus two groups of pairs, a_pairs for the first two
+              lines and b_pairs for the last two:
+            </p>
+            <pre className="code">{rulesSnippet}</pre>
+            <p>Each pair keeps its two rhyme words together with the candidate lines written to end on them:</p>
+            <pre className="code">{pairSnippet}</pre>
+            <p>
+              generate_poem() picks one a_pair and one b_pair, pulls a candidate line for each of the four slots, expands
+              them with Tracery, and substitutes the rhyme words back in at the line ends, so the rhyme is guaranteed every
+              time, in correct context.
+            </p>
 
-        <h3 className="is-spaced">03  Hide the poem in a word search</h3>
-        <p>
-          Reading-and-writing games are a common memory for everyone. I wrote functions that fill a row with random
-          letters and hide one line of the poem at a random offset inside a row of noise. Stacking noise rows above and
-          below turns it into a “find the poem” puzzle, with the answer printed underneath.
-        </p>
-        <pre className="code is-noise">
-          DLVJIF<strong>MIGHTYLITTLEREXCREPTAWAYBEFORETHEDAWN</strong>ZNMY
-        </pre>
-        <p className="note">One poem row from the notebook: the line sits at a random offset, surrounded by noise.</p>
-      </Section>
+            <h3 className="h3-gap">{"03  Hide the poem in a word search"}</h3>
+            <p>
+              Reading-and-writing games are a common memory for everyone. I wrote functions that fill a row with random
+              letters and hide one line of the poem at a random offset inside a row of noise. Stacking noise rows above and
+              below turns it into a “find the poem” puzzle, with the answer printed underneath.
+            </p>
+            <pre className="code is-noise">DLVJIF<strong>MIGHTYLITTLEREXCREPTAWAYBEFORETHEDAWN</strong>ZNMY</pre>
+            <p className="small" style={{ color: "#555" }}>One poem row from the notebook: the line sits at a random offset, surrounded by noise.</p>
+          </section>
 
-      <Section>
-        <a className="text-link" href={notebookUrl} target="_blank" rel="noopener noreferrer">
-          Link to Jupyter Notebook for full code.
-        </a>
-      </Section>
-    </ProjectLayout>
+          <section>
+            <a className="text-link" href={notebookUrl} target="_blank" rel="noopener noreferrer" style={{ textUnderlineOffset: 4 }}>
+              Link to Jupyter Notebook for full code.
+            </a>
+          </section>
+        </div>
+      </div>
+    </ProjectPage>
   );
 }

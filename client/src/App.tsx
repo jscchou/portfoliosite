@@ -6,6 +6,7 @@ import MapoTofu from "./pages/MapoTofu";
 import TreeGrownTogether from "./pages/TreeGrownTogether";
 import TreeGrownTogether2 from "./pages/TreeGrownTogether2";
 import FlyingKiwi from "./pages/FlyingKiwi";
+import WhenJennyMeetsJerry from "./pages/WhenJennyMeetsJerry";
 
 const projectPages: Record<string, React.ComponentType> = {
   "dig-a-verse": DigAVerse,
@@ -13,6 +14,7 @@ const projectPages: Record<string, React.ComponentType> = {
   "tree-grown-together": TreeGrownTogether,
   "tree-grown-together-2": TreeGrownTogether2,
   "flying-kiwi": FlyingKiwi,
+  "when-jenny-meets-jerry": WhenJennyMeetsJerry,
 };
 
 /* Pages live in the URL hash: #work, #about, #project/<slug>. */

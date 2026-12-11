@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import SiteHeader from "@/components/SiteHeader";
+import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import { links } from "@/data/links";
 import { asset } from "@/lib/asset";
@@ -12,33 +12,36 @@ export default function About() {
 
   return (
     <div className="page">
-      <SiteHeader current="about" />
-      <main className="container about-page">
+      <SiteNav current="about" />
+      <main className="wide about-main">
         <img
-          className="about-photo"
+          className="about-avatar"
           src={asset("/images/about/portrait.jpg")}
           alt="Jasmine smiling in the desert, holding up a Super 8 camera"
         />
-        <section className="about">
+        <section className="about-text">
           <h1>About</h1>
-          <p>
-            Hi, I’m Jasmine. I’m a creative technologist who builds playful experiences where people learn, wonder, and
-            reflect. I love teaching myself all things techy and can get a bit nerdy about storytelling and design in all
-            their forms.
+          <p className="about-lead">
+            Hi, I’m Jasmine. I make small, playful experiences where people learn something, wonder about something, or
+            stop and think for a minute. Lately that means wiring up Arduinos, writing code, and breaking plenty of things
+            on the way to making them work.
           </p>
-          <p>
-            Before this, I spent years as a creative executive and producer in film and TV, helping bring stories to the
-            screen. I also have a bit of a background in law and business, which makes me curious about both the creative
-            possibilities and what it takes to make them happen, with care for the people involved! You can find more
-            about that chapter on{" "}
-            <a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a> and{" "}
-            <a href={links.imdb} target="_blank" rel="noopener noreferrer">IMDb</a>.
-          </p>
-          <p>
-            Now I’m pursuing my master’s at NYU’s Interactive Telecommunications Program (ITP), where I’m learning to make
-            stories that people don’t just watch, but play. Still telling stories, just giving people a different way in.
-          </p>
-          <p>In my free time, I love shooting film photography and Super 8. Apparently, I’m never too far from a camera.</p>
+          <div className="about-body">
+            <p>
+              Before this, I spent years as a creative executive and producer in film and TV, helping stories get made,
+              from a feature that played in theaters to series on Netflix and HBO Max. I also have some background in law
+              and business, so I tend to think about two things at once: what’s creatively possible, and what it really
+              takes to get it made while taking care of the people making it. The longer version of that chapter lives
+              on{" "}
+              <a className="body-link" href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a> and{" "}
+              <a className="body-link" href={links.imdb} target="_blank" rel="noopener noreferrer">IMDb</a>.
+            </p>
+            <p>
+              Now I’m at NYU’s Interactive Telecommunications Program (ITP), learning to make stories you can play. It’s
+              still storytelling, the thing I’ve always loved. People just get a different way in.
+            </p>
+            <p>In my free time, I’m usually out with a film camera or a Super 8.</p>
+          </div>
         </section>
       </main>
       <SiteFooter />
