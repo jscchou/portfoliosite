@@ -1,8 +1,49 @@
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import SiteFooter from "@/components/SiteFooter";
 import { projects, type Project } from "@/data/projects";
 import { links } from "@/data/links";
 import { asset } from "@/lib/asset";
+
+const EMAIL = links.email.replace("mailto:", "");
+
+/* "Contact me": opens the visitor's mail app. Browsers can't tell us whether one is set up,
+   so the address is also copied, and if the page still has focus shortly after (no app came up),
+   we say so. If copying is blocked, the address is shown instead so it can be selected by hand. */
+function ContactButton() {
+  const [note, setNote] = useState<"" | "copied" | "show">("");
+  const timers = useRef<number[]>([]);
+
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+
+  function onClick() {
+    timers.current.forEach(clearTimeout);
+    setNote("");
+    let copied = false;
+    navigator.clipboard?.writeText(EMAIL).then(() => { copied = true; }, () => {});
+    let left = false;
+    const onBlur = () => { left = true; };
+    window.addEventListener("blur", onBlur, { once: true });
+    document.addEventListener("visibilitychange", onBlur, { once: true });
+    timers.current.push(window.setTimeout(() => {
+      window.removeEventListener("blur", onBlur);
+      document.removeEventListener("visibilitychange", onBlur);
+      if (left) return; // a mail app took over
+      setNote(copied ? "copied" : "show");
+      timers.current.push(window.setTimeout(() => setNote(""), 4000));
+    }, 900));
+    // Let the default mailto: navigation happen.
+  }
+
+  return (
+    <span className="contact">
+      <a className="boxlink is-primary" href={links.email} onClick={onClick}>Contact me</a>
+      <span className={note ? "contact-note is-on" : "contact-note"} role="status" aria-live="polite">
+        {note === "copied" && <>Email copied: {EMAIL}</>}
+        {note === "show" && <>Email me at {EMAIL}</>}
+      </span>
+    </span>
+  );
+}
 
 type Span = [columns: number, rows: number];
 
@@ -82,7 +123,7 @@ export default function Home() {
         </header>
 
         <div className="intro-links">
-          <a className="boxlink is-primary" href={links.email}>Contact me</a>
+          <ContactButton />
           <a className="boxlink" href={links.imdb} target="_blank" rel="noopener noreferrer">View credits on IMDb ↗</a>
           <a className="boxlink" href={links.linkedin} target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a>
           <a className="boxlink" href="#about">Read my story →</a>
